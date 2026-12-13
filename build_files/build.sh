@@ -32,6 +32,15 @@ if ((${#TO_REMOVE[@]})); then
 fi
 
 # ---------------------------------------------------------------------
+# 1b. Atualiza os pacotes que já vêm na base
+#     A base-atomic só é republicada de tempos em tempos; sem isto, o que
+#     veio nela (cups, samba, gtk...) fica na versão antiga. O kernel fica
+#     de fora: trocá-lo exigiria refazer o initramfs dentro do contêiner,
+#     então ele continua vindo da base.
+# ---------------------------------------------------------------------
+dnf -y upgrade --refresh --exclude='kernel*'
+
+# ---------------------------------------------------------------------
 # 2. Instala LXQt, distrobox e o resto, bloqueando os indesejados
 # ---------------------------------------------------------------------
 EXCLUDES="$(IFS=,; echo "${UNWANTED[*]}")"
