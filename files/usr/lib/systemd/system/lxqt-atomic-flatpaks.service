@@ -1,0 +1,16 @@
+[Unit]
+Description=Instala os Flatpaks padrão da imagem (Flathub)
+Wants=network-online.target
+After=network-online.target
+# Não tenta de novo indefinidamente se falhar (ex.: sem internet)
+StartLimitIntervalSec=1h
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/lxqt-atomic-flatpaks
+Restart=on-failure
+RestartSec=2min
+
+[Install]
+WantedBy=multi-user.target

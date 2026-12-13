@@ -1,0 +1,25 @@
+#!/usr/bin/bash
+# Instala (system-wide) os Flatpaks listados em flatpaks.txt.
+# Só roda de novo quando a lista muda numa atualização da imagem.
+set -euo pipefail
+
+LIST=/usr/share/lxqt-atomic/flatpaks.txt
+STAMP=/var/lib/lxqt-atomic/flatpaks.sha256
+
+mkdir -p "$(dirname "$STAMP")"
+sum="$(sha256sum "$LIST" | cut -d' ' -f1)"
+if [[ -f "$STAMP" && "$(cat "$STAMP")" == "$sum" ]]; then
+    exit 0
+fi
+
+# Flathub completo (o Fedora pode deixá-lo filtrado ou desativado)
+flatpak remote-add --system --if-not-exists flathub \
+    https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-modify --system --enable --no-filter flathub
+
+mapfile -t apps < <(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$LIST" | grep -v '^$' || true)
+if ((${#apps[@]})); then
+    flatpak install --system --noninteractive --or-update flathub "${apps[@]}"
+fi
+
+echo "$sum" > "$STAMP"

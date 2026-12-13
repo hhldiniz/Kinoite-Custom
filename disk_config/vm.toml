@@ -1,0 +1,6 @@
+# Usado só para gerar uma imagem qcow2 de TESTE em máquina virtual.
+# Troque a senha antes de usar em qualquer coisa que não seja descartável.
+[[customizations.user]]
+name = "teste"
+password = "teste"
+groups = ["wheel"]

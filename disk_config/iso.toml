@@ -1,0 +1,21 @@
+# Configuração do ISO instalador (bootc-image-builder, --type anaconda-iso).
+#
+# Sem um kickstart próprio, o instalador gerado é AUTOMÁTICO: ele apaga o
+# primeiro disco que encontrar sem perguntar nada. Este kickstart parcial
+# deixa a instalação INTERATIVA: o Anaconda pergunta em qual disco instalar
+# e pede para criar o usuário e a senha.
+
+[customizations.installer.kickstart]
+contents = """
+graphical
+lang pt_BR.UTF-8
+keyboard --vckeymap=br-abnt2 --xlayouts=br
+timezone America/Sao_Paulo
+"""
+
+[customizations.installer.modules]
+enable = [
+  "org.fedoraproject.Anaconda.Modules.Localization",
+  "org.fedoraproject.Anaconda.Modules.Timezone",
+  "org.fedoraproject.Anaconda.Modules.Users",
+]

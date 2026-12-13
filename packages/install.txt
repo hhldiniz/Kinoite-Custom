@@ -1,0 +1,22 @@
+# Pacotes a instalar na imagem. Um por linha; "#" inicia comentário.
+# Grupos do dnf começam com "@".
+
+# Ambiente LXQt (painel, sessão, pcmanfm-qt, qterminal, SDDM, openbox...).
+# Os apps "extras" do grupo que não queremos estão em remove.txt.
+@lxqt-desktop
+
+# Contêineres de desenvolvimento / outras distros (usa o podman da base)
+distrobox
+
+# Controle de volume para o painel do LXQt
+pavucontrol-qt
+
+# Tradução para português do Brasil (dicionários, fontes, locale)
+langpacks-pt_BR
+
+# --- Adicione aqui seus próprios softwares ----------------------------
+# Prefira Flatpak (flatpaks.txt) para apps gráficos e distrobox para
+# ferramentas de desenvolvimento. Coloque aqui só o que precisa estar
+# no sistema base (drivers, serviços, utilitários de sistema).
+# htop
+# tailscale

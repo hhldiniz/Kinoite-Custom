@@ -1,0 +1,11 @@
+# Flatpaks (Flathub) instalados para todos os usuários no primeiro boot
+# com internet, pelo serviço lxqt-atomic-flatpaks.service.
+# Se a lista mudar numa atualização da imagem, os novos são instalados
+# automaticamente (nada é desinstalado). Um ID por linha.
+
+org.mozilla.firefox
+
+# Sugestões (descomente o que quiser):
+# com.github.tchx84.Flatseal      # permissões dos Flatpaks
+# org.videolan.VLC                # vídeo
+# io.github.dvlv.boxbuddyrs       # interface gráfica para o distrobox

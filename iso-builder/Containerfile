@@ -1,0 +1,17 @@
+# bootc-image-builder rodando sobre o Fedora 45.
+#
+# O contêiner oficial (quay.io/centos-bootc/bootc-image-builder) é CentOS
+# Stream 10: o rpm dele (4.19) não lê os pacotes do Fedora 45 e o ISO falha
+# com "error reading from file". O bootc-image-builder é o próprio
+# image-builder chamado por outro nome, então aqui instalamos o image-builder
+# e o osbuild do Fedora 45 e criamos esse nome.
+ARG FEDORA_VERSION=45
+FROM registry.fedoraproject.org/fedora:${FEDORA_VERSION}
+RUN dnf -y install --skip-unavailable \
+        image-builder osbuild osbuild-ostree osbuild-depsolve-dnf \
+        osbuild-lvm2 osbuild-luks2 osbuild-initrd osbuild-selinux \
+        podman skopeo qemu-img && \
+    dnf clean all && \
+    ln -s /usr/bin/image-builder /usr/bin/bootc-image-builder
+WORKDIR /output
+ENTRYPOINT ["/usr/bin/bootc-image-builder"]

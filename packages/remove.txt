@@ -1,0 +1,90 @@
+# Pacotes indesejados. Cada linha é:
+#   1. removida, se já vier na imagem base;
+#   2. bloqueada (--exclude) na instalação, para nenhum grupo trazê-la de volta.
+# Aceita curingas (ex.: libreoffice*). "#" inicia comentário.
+# Se quiser manter algo, basta apagar/comentar a linha.
+
+# --- Escritório e documentos ------------------------------------------
+libreoffice*
+qpdfview
+okular
+evince
+
+# --- Navegadores em RPM (o Firefox vem como Flatpak, ver flatpaks.txt) -
+firefox
+firefox-langpacks
+fedora-bookmarks
+fedora-chromium-config
+falkon
+
+# --- Apps "extras" dos grupos do LXQt ---------------------------------
+transmission-qt
+qalculate-qt
+# gerenciador de atualizações baseado em dnf: não funciona em sistema imutável
+dnfdragora
+dnfdragora-updater
+# assistente de primeiro boot (o usuário é criado no instalador)
+initial-setup
+initial-setup-gui
+
+# --- Substituído pelo distrobox ---------------------------------------
+toolbox
+
+# --- Adicionais para máquinas virtuais de terceiros -------------------
+# (qemu-guest-agent e spice-vdagent ficam, para testar no virt-manager/Boxes)
+virtualbox-guest-additions
+open-vm-tools
+open-vm-tools-desktop
+hyperv-daemons
+hyperv-daemons-license
+hypervfcopyd
+hypervkvpd
+hypervvssd
+
+# --- Métodos de entrada para chinês, japonês e coreano ----------------
+ibus-anthy
+ibus-anthy-python
+ibus-chewing
+ibus-hangul
+ibus-libpinyin
+ibus-m17n
+ibus-typing-booster
+
+# --- Acessibilidade: leitor de tela e linha braille --------------------
+# Comente estas linhas se você ou alguém da casa precisar delas.
+orca
+brltty
+
+# --- Processamento de imagem (CLI) e indexação de arquivos do GNOME ----
+# Obs.: o OCR (tesseract) NÃO pode sair: o ffmpeg depende dele, e
+# removê-lo levaria junto os codecs de vídeo do GStreamer.
+ImageMagick
+localsearch
+
+# --- Visual do GNOME --------------------------------------------------
+fedora-workstation-backgrounds
+
+# --- Drivers de impressora e etiquetadora -----------------------------
+# O CUPS continua, com impressão "driverless" (IPP Everywhere / AirPrint),
+# que atende a maioria das impressoras de rede/USB recentes sem driver.
+# Impressora antiga que precise de driver: comente a linha dela aqui.
+hplip
+hplip-common
+hplip-libs
+libsane-hpaio
+gutenprint
+gutenprint-cups
+gutenprint-libs
+printer-driver-brlaser
+braille-printer-app
+dymo-cups-drivers
+ptouch-driver
+c2esp
+splix
+
+# --- Utilitários de linha de comando raramente usados -----------------
+qemu-user-static-aarch64
+sos
+fpaste
+lrzsz
+words
