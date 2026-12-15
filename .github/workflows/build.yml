@@ -1,5 +1,7 @@
 # Constrói a imagem e publica no GitHub Container Registry (ghcr.io).
-# Roda a cada push na main, todo dia (para pegar atualizações do Fedora)
+# Roda a cada push na main, todo dia às 03:47 UTC (00:47 em São Paulo; minuto
+# fora de :00/:30 porque o GitHub atrasa muito os agendamentos nesses horários;
+# o host busca a imagem às 04:00 locais, bem depois) para pegar atualizações do Fedora
 # e manualmente pela aba Actions.
 name: build-image
 
@@ -9,7 +11,7 @@ on:
     paths-ignore: ["**.md"]
   pull_request:
   schedule:
-    - cron: "30 5 * * *"
+    - cron: "47 3 * * *"
   workflow_dispatch:
 
 env:
