@@ -1,7 +1,6 @@
 # Constrói a imagem e publica no GitHub Container Registry (ghcr.io).
-# Roda a cada push na main, todo dia às 03:47 UTC (00:47 em São Paulo; minuto
-# fora de :00/:30 porque o GitHub atrasa muito os agendamentos nesses horários;
-# o host busca a imagem às 04:00 locais, bem depois) para pegar atualizações do Fedora
+# Roda a cada push na main, 4 vezes por dia (minuto :47, fora de :00/:30, onde o
+# GitHub atrasa mais os agendamentos) para pegar atualizações do Fedora
 # e manualmente pela aba Actions.
 name: build-image
 
@@ -11,7 +10,10 @@ on:
     paths-ignore: ["**.md"]
   pull_request:
   schedule:
-    - cron: "47 3 * * *"
+    # O agendador do GitHub é "melhor esforço": já atrasou 17h e já pulou
+    # execuções. Quatro horários por dia (03:47, 09:47, 15:47 e 21:47 UTC)
+    # limitam a perda a ~6h se um deles falhar.
+    - cron: "47 3,9,15,21 * * *"
   workflow_dispatch:
 
 env:
